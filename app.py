@@ -13,6 +13,8 @@ mongo = PyMongo(app)
 # ✅ Import auth_bp AFTER mongo is initialized
 from auth_routes import auth_bp  # Import should be placed here to avoid circular import
 
+import utils.transport
+import utils.session
 # ✅ Register Authentication Routes
 app.register_blueprint(auth_bp, url_prefix="/auth")
 
